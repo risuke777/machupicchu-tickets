@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# 現地5:55〜23:00のあいだ、公式の残数を記録して公開する。最初の3時間は5分おき、以降は10分おき。
+set -u
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+started=$(date +%s)
+mins() { echo $((10#$(date +%H) * 60 + 10#$(date +%M))); }
+
+once() {
+  python scripts/collect.py || echo "今回は読めませんでした"
+  git add data
+  git diff --cached --quiet && return
+  git commit -qm "data: $(date -u +%FT%H:%MZ)"
+  for _ in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+  gh workflow run publish.yml --ref main || true
+}
+
+now=$(mins)
+if [ "$now" -ge 1380 ] || [ "$now" -lt 290 ]; then once; exit 0; fi
+while [ "$(mins)" -lt 355 ]; do sleep 60; done
+while [ "$(mins)" -lt 1380 ]; do
+  once
+  if [ $(($(date +%s) - started)) -gt 20100 ]; then # 1回の上限(6時間)の前に次へ引き継ぐ
+    gh workflow run record.yml --ref main
+    exit 0
+  fi
+  step=10; [ "$(mins)" -lt 540 ] && step=5
+  sleep $((step * 60 - $(date +%s) % (step * 60) + 5))
+done
+once

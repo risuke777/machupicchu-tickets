@@ -4,7 +4,8 @@
 
 - `scripts/collect.py` 公式の残数ページを1回開いて `data/samples/日付.json` に1件足す。終わった日の合計は `data/daily.json`
 - `build.py` 記録から `dist/index.html` を作る（標準ライブラリのみ）
-- `.github/workflows/site.yml` 現地6時〜23時に定期実行し、記録→保存→公開
+- `.github/workflows/record.yml` 1回起動すると現地23時まで記録し続ける（`scripts/record.sh`）
+- `.github/workflows/publish.yml` 記録や変更のたびにサイトを作って公開
 - `config.json` 予約サイトのリンク、ハイシーズンの日付、2027年分の発売日
 - `data/online.json` オンライン販売の空き日数。手で確認した値。10日たつと画面から自動で消える
 
