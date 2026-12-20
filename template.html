@@ -1,101 +1,123 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>マチュピチュのチケット売れ行き記録</title>
-<meta name="claude:search" content="マチュピチュの現地販売チケット1,000枚の売れ行きを、公式サイトの数字から記録するページ。直近1週間の枚数、売り切れ時刻、ルート別の残り、見込み、1年分の推移と、買えなかったときの予約先を確認できる。">
-<meta name="description" content="マチュピチュの現地販売1,000枚が何時に売り切れるかを、公式の数字で毎日記録。{{DESC}}">
-<meta property="og:title" content="マチュピチュのチケット、何時に売り切れる？">
-<meta property="og:description" content="{{DESC}}">
-<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
-{{CANON}}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23134a3c'/%3E%3Cpath d='M4 26 14 8l4 6 2-3 8 15z' fill='%23f5c542'/%3E%3C/svg%3E">
+<title>{{title}}</title>
+<meta name="claude:search" content="{{search}}">
+<meta name="description" content="{{desc}} {{lead}}">
+<meta property="og:title" content="{{title}}"><meta property="og:description" content="{{lead}}"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">{{canon}}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e0342f'/%3E%3Cpath d='M3 26 13 8l4 6 2-3 10 15z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Spectral:wght@500;600&family=Public+Sans:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--forest:#134a3c;--bg:light-dark(#fff,#0e1f1a);--soft:light-dark(#eef4ec,#15302a);--ink:light-dark(#14251f,#eaf2ee);--sub:light-dark(#50635b,#a9bdb4);--line:light-dark(#d5dfd8,#2b463e);--leaf:light-dark(#2c8a63,#3fb0a0);--full:light-dark(#c8452b,#e05c38);--sun:#f5c542}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
-h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}small{display:block;font-weight:400;font-size:13px;line-height:1.4;color:var(--sub)}
-h1,h2,h3,.big{word-break:auto-phrase}h2{font-size:clamp(23px,3.4vw,32px);font-weight:900;line-height:1.3;text-wrap:balance}h3{font-size:18px;margin-top:32px}
-section{max-width:1080px;margin:0 auto;padding:56px 20px 0;display:grid;gap:18px}section>p{max-width:42em}.note,.pr{font-size:14px;color:var(--sub)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}th:first-child{text-align:left}thead th{font-size:13px;font-weight:500;color:var(--sub);vertical-align:bottom}tbody th{font-weight:700}
+:root{color-scheme:light;--ink:#1c1d1f;--sub:#5b6067;--line:#d9dcdf;--red:#d8322f;--c0:#e3e7eb;--c1:#bcc6cf;--c2:#8c9bab;--c3:#566a80;--head:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+:root:lang(en){--head:Spectral,Georgia,serif;--body:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.85 var(--body);overflow-x:clip;line-break:strict}:lang(en) body,body:lang(en){line-height:1.65}
+h1,h2,h3,p,ul,ol,figure,table{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:3px}
+h1,h2,h3,.big{font-family:var(--head);font-weight:600;word-break:auto-phrase;text-wrap:balance}h2{font-size:clamp(25px,3vw,36px);line-height:1.4}h3{font-size:19px;line-height:1.5}
+.note,small{font-size:13px;color:var(--sub);line-height:1.6}small{display:block;font-weight:400}
+main>section{max-width:1180px;margin:0 auto;padding:88px 24px 0}.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 64px;align-items:start}.row>div:first-child{display:grid;gap:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums lining-nums}th,td{text-align:left;font-weight:400;border-bottom:1px solid var(--line);padding:12px 0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr)}main>section{padding:64px 20px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <style>
-.hero{background:var(--forest);color:#fff;overflow:hidden}
-.top{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px}.top a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}.top a:first-child{font-weight:900;font-size:17px}.top a:last-child{text-decoration:underline;text-underline-offset:4px}
-.hero .in{max-width:1080px;margin:0 auto;padding:24px 20px 0}
-h1{font-size:clamp(30px,5.6vw,52px);font-weight:900;line-height:1.2;max-width:13em;text-wrap:balance}
-.ph{display:inline-block}.lead{font-size:clamp(17px,2.2vw,20px);margin-top:16px;max-width:32em;font-weight:500}
-.cap{font-size:14px;margin-top:10px;color:#cfe3da}
-.hero svg{display:block;width:100%;height:auto;margin-top:8px}.hero .left{fill:#2f6b5a}.hero .sold{fill:var(--sun)}
+.hero{position:relative;height:min(100svh,1040px);min-height:620px;color:#fff;overflow:hidden;background:#444}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;display:block}.hero img{object-fit:cover;object-position:50% 58%}
+.grey img{filter:grayscale(1) brightness(.62) contrast(.94)}.tint{position:absolute;inset:0;clip-path:inset(calc(100% - var(--p)*1%) 0 0 0);animation:fill 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fill{from{clip-path:inset(100% 0 0 0)}}@keyframes rise{from{bottom:0;opacity:0}}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,56px);font-size:15px}.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.top a:hover{text-decoration:underline}.top b{font-size:21px}.top nav{display:flex;gap:26px}
+h1{position:relative;z-index:2;padding:clamp(6px,3vh,40px) clamp(20px,4vw,56px) 0;font-size:clamp(34px,5.4vw,74px);line-height:1.28;text-shadow:0 1px 24px rgb(0 0 0/.35)}h1 span{display:block}
+.level{position:absolute;z-index:2;left:0;right:0;bottom:calc(var(--p)*1%);border-bottom:1px solid #fff;padding:0 clamp(20px,4vw,56px) 10px;display:flex;justify-content:flex-end;align-items:baseline;gap:14px;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both;text-shadow:0 1px 10px rgb(0 0 0/.75)}
+.level b{flex:none;font:600 clamp(38px,5vw,64px)/1 var(--head);white-space:nowrap}.level span{font-size:14px;line-height:1.5;max-width:19em;word-break:auto-phrase}
+.hero.high .level{border:0;bottom:clamp(16px,3vh,32px)}.hero.high .level::before{content:"";position:absolute;z-index:-1;inset:-60px 0 -40px;background:linear-gradient(0deg,rgb(0 0 0/.6),rgb(0 0 0/0))}
+@media(max-width:600px){.level{justify-content:flex-start}.top{font-size:14px}.top nav{gap:18px}}
 </style>
-<header class="hero">
-<nav class="top"><a href="https://emospot.com/">emospot</a><a href="#buy">買えなかったとき</a></nav>
-<div class="in"><h1><span class="ph">マチュピチュの</span><span class="ph">現地チケット、</span><span class="ph">何時に売り切れる？</span></h1>
-<p class="lead">{{LEAD}}</p><p class="cap">{{CAPTION}}</p>{{MOUNTAIN}}</div>
+<header class="hero" id="hero" style="--p:{{pct}}">
+<picture class="grey"><source media="(max-width:600px)" srcset="{{up}}img/hero-s.jpg"><img src="{{up}}img/hero.jpg" alt="" fetchpriority="high"></picture>
+<div class="tint"><picture><source media="(max-width:600px)" srcset="{{up}}img/hero-s.jpg"><img src="{{up}}img/hero.jpg" alt=""></picture></div>
+<div class="top"><a href="https://emospot.com/"><b>emospot</b></a><nav><a href="#buy">{{nav_buy}}</a><a href="{{other_href}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{other}}</a></nav></div>
+<h1>{{h1html}}</h1>
+<p class="level"><b>{{gauge_n}}</b><span>{{gauge_text}}</span></p>
 </header>
 <main>
 <style>
-.wk{display:grid;gap:2px}.wk li{display:grid;grid-template-columns:6em 1fr 3.4em 11em;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}.wk .d{font-weight:700;white-space:nowrap}.wk b{text-align:right;font-size:19px;font-variant-numeric:tabular-nums}.wk .t{font-size:14px;color:var(--sub)}
-.track{height:16px;background:var(--soft);border-radius:0 4px 4px 0}.track i{display:block;height:100%;background:var(--leaf);border-radius:0 4px 4px 0}.track i.full{background:var(--full)}
-@media(max-width:640px){.wk li{grid-template-columns:5.2em 1fr 3em;padding:8px 0;row-gap:0}.wk .t{grid-column:2/4}}
+.lead{font:600 clamp(23px,3.1vw,38px)/1.6 var(--head);max-width:24em;word-break:auto-phrase;text-wrap:pretty}
+.town{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,72px);align-items:end;margin-top:72px;padding-right:max(24px,calc((100vw - 1180px)/2 + 24px))}.town img{display:block;width:100%;height:clamp(260px,44vw,600px);object-fit:cover;object-position:60% 50%}.town div{display:grid;gap:14px}
+@media(max-width:820px){.town{grid-template-columns:minmax(0,1fr);padding:0;margin-top:48px}.town div{padding:0 20px}}
 </style>
-<section><h2>直近1週間の売れ行き</h2><p>マチュピチュ村（アグアスカリエンテス）の窓口では、翌日の入場券が毎日1,000枚売られます。棒は、その日に配られた整理券の数です。</p><ul class="wk">{{WEEK}}</ul></section>
-<style>.empty{background:var(--soft);padding:22px;border-radius:4px}.chart{position:relative;width:100%}.chart svg{display:block;width:100%;overflow:visible}.chart text{font:13px "Zen Kaku Gothic New",sans-serif;fill:var(--sub)}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 10px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-100%);display:none}</style>
-<section><h2>何時に何枚出たか</h2>{{HOURS}}</section>
-{{ROUTES}}
-<style>.fc{background:var(--soft);margin-top:56px;padding:40px 0}.fc section{padding-top:0}.big{font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.25;max-width:none!important}</style>
-<div class="fc"><section><h2>次の販売日の見込み</h2>{{FORECAST}}<p class="note">ハイシーズンは予測を出しません。毎日1,000枚の上限に届くため、本当はあと何人が欲しかったのかが数字に残らないからです。</p></section></div>
-<section><h2>売り切れの日は4月から10月に集まる</h2><p>{{YEARLEAD}}</p><div class="chart" id="year"></div><p class="key"><i></i>残りあり <i class="f"></i>1,000枚すべて出た日</p></section>
-<style>.key{font-size:14px;color:var(--sub)}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--leaf);margin:0 6px 0 0;vertical-align:-1px}.key i.f{background:var(--full);margin-left:14px}</style>
-<style>.online td{text-align:center;font-weight:700;white-space:nowrap}.online small{white-space:normal}.online thead small{white-space:nowrap}@media(max-width:600px){.online td{font-size:13px;padding:10px 2px}.online th{padding-inline:2px}.online tbody th{font-size:14px}.online tbody small,.online thead small{font-size:12px}}.online thead th+th{text-align:center}.online .none{background:light-dark(#f8ddd5,#4a241b)}.online .few{background:light-dark(#fdf0c8,#47390f)}.online .ok{background:light-dark(#dcefe4,#1d4436)}.online td{border:2px solid var(--bg)}.rel{display:grid;gap:0;max-width:30em}.rel li{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:9px 0}.rel b{width:6em}</style>
-{{ONLINE}}
+<section><p class="lead">{{lead}}</p></section>
+<figure class="town"><img src="{{up}}img/town.jpg" alt="{{town_alt}}" loading="lazy"><div><h2>{{town_h}}</h2><p>{{town_p}}</p></div></figure>
 <style>
-.buy{background:var(--forest);color:#fff;margin-top:64px;padding:8px 0 56px;--sub:#cfe3da}.steps{display:grid;gap:28px;counter-reset:s}.steps>li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 14px}.steps>li::before{content:counter(s);font-size:34px;font-weight:900;line-height:1.2;color:var(--sun)}.steps h3{margin:6px 0 0;font-size:20px;line-height:1.4}.steps>li>div{display:grid;gap:10px;max-width:44em;justify-items:start}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:4px;background:#fff;color:#134a3c;font-weight:700;text-decoration:none;line-height:1.4}.btn:hover{background:#e6f0ea}.main{background:var(--sun);color:#1d2a10}.main:hover{background:#ffd668}
-.pt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;width:100%}.pt li{display:grid;gap:8px;align-content:start;justify-items:start}.pt p{font-size:15px}
+.week th{white-space:nowrap;width:7.2em;font-weight:700}.week .bar{width:auto}.week .bar i{display:block;height:14px;background:var(--c3)}.week .n{width:3.6em;text-align:right;font-weight:700;font-size:20px;line-height:1.3}.week .st{width:14em;white-space:nowrap;padding-left:22px;font-size:14px;color:var(--sub)}.week .full i{background:var(--red)}.week .full .st{color:var(--red);font-weight:700}
+@media(max-width:600px){.week tr{display:grid;grid-template-columns:6.4em 1fr 3.2em;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.week th,.week td{border:0;padding:0;width:auto}.week .n{width:auto;font-size:18px}.week .st{grid-column:2/4;padding:0;font-size:13px}}
 </style>
-<div class="buy" id="buy"><section><h2>公式でチケットが見つからなかったら</h2>
-<ol class="steps" style="list-style:none;padding:0;margin:0">
-<li><div><h3>公式サイトで、ルートと日付を変えて見直す</h3><p>人気の2-Aと2-Bが先になくなります。1-Bなら、遺跡を見下ろす定番の景色が見られます。</p><a class="btn main" href="{{BUY}}" target="_blank" rel="noopener">公式サイトで探す</a></div></li>
-<li><div><h3>前日に村へ入り、窓口の1,000枚を狙う</h3><p>買えるのは本人だけで、パスポートの原本が必要です。整理券は現地6:00から配られます。</p><a class="btn" href="{{LIVE}}" target="_blank" rel="noopener">窓口の残りを公式で見る</a></div></li>
-<li><div><h3>入場券込みのツアーや手配サービスを使う</h3><p>中身は公式と同じ入場券です。予約前に「入場券込み」と「ルート番号」を必ず確かめてください。</p>{{PR}}<ul class="pt">{{PARTNERS}}</ul></div></li>
-</ol></section></div>
-<section style="padding-bottom:56px"><h2>この数字について</h2><p>ペルー文化省の公式サイト TuBoleto が公開している数字を、販売時間中に自動で記録しています。emospotが独自に運営する記録で、文化省の公式ページではありません。</p>
-<p>整理券を受け取っても買わない人がいるので、実際の販売枚数は整理券の数より少し少なくなります。時刻の記録は2026年12月20日に始めました。それより前は、1日の合計だけが分かります。</p>
-<p class="note">最終更新：現地 {{UPDATED}}</p></section>
+<section class="row"><div><h2>{{week_h}}</h2><p>{{week_p}}</p></div><table class="week"><tbody>{{week}}</tbody></table></section>
+<style>.chart{position:relative}.chart svg{display:block;width:100%;overflow:visible}.chart text{font:13px var(--body);fill:var(--sub)}.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;white-space:nowrap;transform:translate(-50%,-100%);display:none}.soon{font:600 clamp(19px,2vw,24px)/1.7 var(--head);max-width:28em;word-break:auto-phrase}.plain td,.plain thead th+th{text-align:right}.plain thead th{font-size:13px;color:var(--sub)}.plain td{font-size:17px}</style>
+<section class="row"><div><h2>{{hours_h}}</h2>{{hours}}</section>
+{{routes}}
+<style>.big{font-size:clamp(32px,5.2vw,64px);line-height:1.3}.big span{display:inline-block}.fc p:not(.big){max-width:44em}.fc{display:grid;gap:14px}</style>
+<section class="fc"><h2>{{fc_h}}</h2>{{forecast}}<p class="note">{{fc_note}}</p></section>
+<style>
+.pick{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px;margin:26px 0 30px}.pick label{display:grid;gap:4px;font-size:14px;color:var(--sub)}.pick input{font:700 17px var(--body);color:var(--ink);min-height:48px;padding:6px 12px;border:1px solid var(--ink);border-radius:0;background:#fff}
+.ans{font:600 clamp(26px,3.6vw,42px)/1.3 var(--head)}.ans small{font-family:var(--body);margin-top:4px}
+.cal{display:grid;gap:3px;position:relative}.cal .m{display:grid;grid-template-columns:4.6rem repeat(31,minmax(0,1fr));gap:2px;align-items:center}.cal .m>span{font-size:13px;color:var(--sub);white-space:nowrap}.cal i{display:block;height:clamp(15px,2.3vw,25px);cursor:pointer}.cal .on{outline:2px solid var(--ink);outline-offset:1px;position:relative;z-index:1}.cal .h{font-size:12px;color:var(--sub);text-align:center}
+.c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}.c4{background:var(--red)}.c5{background:repeating-linear-gradient(135deg,#fff 0 3px,var(--line) 3px 4px)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:13px;color:var(--sub)}.keys li{display:flex;align-items:center;gap:7px}.keys i{width:14px;height:14px}
+@media(max-width:600px){.cal .m{grid-template-columns:3.1rem repeat(31,minmax(0,1fr));gap:1px}.cal .m>span{font-size:12px}.cal .h span{font-size:11px}}
+</style>
+<section><h2>{{cal_h}}</h2><p style="max-width:44em;margin-top:12px">{{cal_text}}</p>
+<div class="pick"><label for="date">{{cal_label}}<input type="date" id="date"></label><p class="ans" id="ans" aria-live="polite"></p></div>
+<div class="cal" id="cal"></div><ul class="keys">{{keyhtml}}</ul></section>
+<style>.online thead th+th,.online td{text-align:center}.online thead th{font-size:14px;line-height:1.3;vertical-align:bottom}.online td{font-weight:700;white-space:nowrap;border:2px solid #fff;padding:12px 4px}.online .ok{background:#eef1f3}.online .few{background:var(--c1)}.online .none{background:var(--red);color:#fff}.online+.note{margin-top:12px}.rel{margin-top:22px;display:grid;gap:8px}.rel li{border-bottom:1px solid var(--line);padding:7px 0;font-size:15px}.rel b{display:inline-block;min-width:6.4em}
+@media(max-width:600px){.online{font-size:13px}.online th b{display:block}.online td{padding:10px 1px}.online thead th{font-size:13px}.online thead small{font-size:11px}}</style>
+{{online}}
+<style>
+.buy{position:relative;margin-top:112px;color:#fff;background:#0b2135 url({{up}}img/terraces.jpg) 100% 100%/cover no-repeat}.buy::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(6 22 38/.86) 0,rgb(6 22 38/.72) 48%,rgb(6 22 38/0) 78%)}
+.buy>div{position:relative;max-width:1180px;margin:0 auto;padding:104px 24px 120px}.buy h2{max-width:14em}.buy ol{margin-top:40px;display:grid;gap:40px;max-width:600px}.buy li>p{margin:8px 0 16px}.buy h3{font-size:22px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:8px 24px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;line-height:1.4}.btn:hover{background:#e9edf0}.btn.main{background:var(--red);color:#fff}.btn.main:hover{background:#b92623}
+.pt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}.pt p{font-size:15px;margin:10px 0 0!important;line-height:1.65}.buy .note{color:#d5dde5}
+@media(max-width:820px){.buy{background-size:auto 420px;background-position:78% 100%;background-color:#071a2b}.buy::before{background:linear-gradient(180deg,#071a2b calc(100% - 420px),rgb(7 26 43/.1) 100%)}.buy>div{padding:72px 20px 330px}}
+</style>
+<div class="buy" id="buy"><div><h2>{{buy_h}}</h2><ol>
+<li><h3>{{b1_h}}</h3><p>{{b1_p}}</p><a class="btn main" href="{{buy_url}}" target="_blank" rel="noopener">{{b1_a}}</a></li>
+<li><h3>{{b2_h}}</h3><p>{{b2_text}}</p><a class="btn" href="{{live_url}}" target="_blank" rel="noopener">{{b2_a}}</a></li>
+<li><h3>{{b3_h}}</h3><p>{{b3_p}}</p>{{prline}}<ul class="pt">{{partners}}</ul></li></ol></div></div>
+<style>.about{padding-bottom:72px!important}.about>div:last-child{display:grid;gap:14px;max-width:44em}</style>
+<section class="row about"><div><h2>{{ab_h}}</h2></div><div><p>{{ab_p}}</p><p>{{ab_p2}}</p><p><a href="https://emospot.com/">{{more}}</a></p><p class="note">{{updated}}<br>{{credit}}：{{credits}} {{mod}}</p></div></section>
 </main>
-<script type="application/json" id="d">{{DATA}}</script>
+<script type="application/json" id="d">{{data}}</script>
 <script>{
-const D=JSON.parse(document.getElementById('d').textContent),N='http://www.w3.org/2000/svg',wd='日月火水木金土';
-const el=(p,t,a,x)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e);return e};
-const lab=k=>{const[y,m,d]=k.split('-').map(Number);return`${m}/${d}（${wd[new Date(y,m-1,d).getDay()]}）`};
-const hm=h=>{const m=Math.round(h*60);return`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
-const tip=b=>{const t=document.createElement('div');t.className='tip';b.append(t);return(x,y,s)=>{if(s==null){t.style.display='none';return}t.textContent=s;t.style.display='block';const w=t.offsetWidth/2;t.style.left=Math.min(Math.max(x,w),b.clientWidth-w)+'px';t.style.top=y+'px'}};
-const chart=(id,H,draw)=>{const b=document.getElementById(id);if(!b)return;const s=document.createElementNS(N,'svg');b.append(s);const T=tip(b);
- new ResizeObserver(()=>{s.replaceChildren();const W=b.clientWidth;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';draw(s,W,H,T)}).observe(b)};
-const grid=(s,W,y)=>[0,500,1000].forEach(v=>{el(s,'line',{x1:44,x2:W,y1:y(v),y2:y(v),stroke:'var(--line)'});el(s,'text',{x:38,y:y(v)+4,'text-anchor':'end'},v.toLocaleString())});
-chart('year',260,(s,W,H,T)=>{const y=v=>H-28-v/1000*(H-44);grid(s,W,y);const n=D.year.length,w=(W-46)/n;let pm='',lx=-99;
- s.setAttribute('role','img');s.setAttribute('aria-label','過去1年の1日ごとの整理券の数');
- D.year.forEach(([k,v],i)=>{const x=46+i*w,f=v>=1000;el(s,'rect',{x,y:y(Math.min(v,1000)),width:Math.max(w-(w>3?1:.15),.6),height:Math.max(y(0)-y(Math.min(v,1000)),0),fill:f?'var(--full)':'var(--leaf)'});
-  const m=k.slice(0,7);if(m!==pm){if(k.endsWith('-01')&&x-lx>(W<600?52:40)){el(s,'text',{x,y:H-8},+m.slice(5)+'月');lx=x}pm=m}});
- const move=e=>{const r=s.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-46)/w),d=D.year[i];if(!d)return T();T(46+(i+.5)*w,y(Math.min(d[1],1000))-6,`${d[1].toLocaleString()}枚 ${d[0].slice(0,4)}/${lab(d[0])}`)};
- s.onpointermove=move;s.onpointerdown=move;s.onpointerleave=()=>T()});
-chart('hours',300,(s,W,H,T)=>{const y=v=>H-30-v/1000*(H-48),x=h=>46+(h-6)/16*(W-100);grid(s,W,y);
- for(let h=6;h<=22;h+=W<600?4:2)el(s,'text',{x:x(h),y:H-8,'text-anchor':'middle'},h+'時');
- const ks=Object.keys(D.hours),L=ks.at(-1);
- ks.forEach(k=>{const p=D.hours[k].filter(a=>a[0]>=6);if(!p.length)return;const on=k===L;el(s,'path',{d:'M'+p.map(a=>`${x(a[0]).toFixed(1)} ${y(a[1]).toFixed(1)}`).join('L'),fill:'none',stroke:on?'var(--leaf)':'var(--sub)','stroke-width':on?3:1.5,'stroke-opacity':on?1:.45,'stroke-linejoin':'round'});
-  if(on){const e=p.at(-1);el(s,'circle',{cx:x(e[0]),cy:y(e[1]),r:5,fill:'var(--leaf)',stroke:'var(--bg)','stroke-width':2});el(s,'text',{x:x(e[0])+9,y:y(e[1])-8,style:'fill:var(--ink);font-weight:700'},e[1]+'枚')}});
- const move=e=>{const r=s.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let b=null,bd=1e9;ks.forEach(k=>D.hours[k].forEach(a=>{const d=(x(a[0])-mx)**2+((y(a[1])-my)**2)/4;if(d<bd){bd=d;b=[k,a]}}));if(b)T(x(b[1][0]),y(b[1][1])-10,`${b[1][1]}枚 ${lab(b[0])} 現地${hm(b[1][0])}`)};
- s.onpointermove=move;s.onpointerdown=move;s.onpointerleave=()=>T()});
+const D=JSON.parse(document.getElementById('d').textContent),ja=D.lang==='ja',N='http://www.w3.org/2000/svg',W='日月火水木金土',WE='Sun Mon Tue Wed Thu Fri Sat'.split(' '),ME='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const $=i=>document.getElementById(i),P=k=>k.split('-').map(Number),wd=k=>{const[y,m,d]=P(k);return new Date(y,m-1,d).getDay()},f=n=>n.toLocaleString('en-US');
+const lab=k=>{const[y,m,d]=P(k);return ja?`${y}年${m}月${d}日（${W[wd(k)]}）`:`${WE[wd(k)]} ${d} ${ME[m-1]} ${y}`};
+const hero=$('hero');if(+getComputedStyle(hero).getPropertyValue('--p')>56)hero.classList.add('high');
+const lv=n=>n==null?5:n>=1000?4:n>=800?3:n>=600?2:n>=400?1:0;
+const txt=n=>n==null?D.t.cal_none:n>=1000?D.t.cal_sold:D.t.cal_n.replace('{n}',f(n));
+const mkTip=b=>{const t=document.createElement('div');t.className='tip';b.append(t);return(x,y,s)=>{if(s==null){t.style.display='none';return}t.textContent=s;t.style.display='block';const w=t.offsetWidth/2;t.style.left=Math.min(Math.max(x,w),b.clientWidth-w)+'px';t.style.top=y+'px'}};
+// カレンダー
+const cal=$('cal'),[fy,fm]=P(D.from),[ty,tm]=P(D.to),pad=n=>String(n).padStart(2,'0'),cells={};
+const row=h=>{const r=document.createElement('div');r.className='m'+(h?' h':'');r.append(document.createElement('span'));cal.append(r);return r};
+const hd=row(1);for(let d=1;d<=31;d++){const s=document.createElement('span');s.style.overflow='visible';s.textContent=[1,10,20,30].includes(d)?d:'';hd.append(s)}
+for(let y=fy,m=fm;y<ty||(y===ty&&m<=tm);m===12?(y++,m=1):m++){const r=row();r.firstChild.textContent=ja?(m===1||(y===fy&&m===fm)?`${y%100}年${m}月`:`${m}月`):ME[m-1]+(m===1||(y===fy&&m===fm)?` ’${y%100}`:'');
+ const last=new Date(y,m,0).getDate();for(let d=1;d<=31;d++){const k=`${y}-${pad(m)}-${pad(d)}`,i=document.createElement(d<=last&&k>=D.from&&k<=D.to?'i':'s');if(i.tagName==='I'){i.className='c'+lv(D.daily[k]);i.dataset.k=k;cells[k]=i}r.append(i)}}
+const tip=mkTip(cal),inp=$('date'),ans=$('ans');let cur;inp.min=D.from;inp.max=D.to;
+const show=k=>{if(k<D.from||k>D.to||!cells[k])return;cur&&cells[cur].classList.remove('on');cur=k;cells[k].classList.add('on');const n=D.daily[k];inp.value=k;ans.textContent=txt(n);const s=document.createElement('small');const x=n==null?D.t.cal_none_p:n>=1000?'':D.t.cal_left.replace('{n}',f(1000-n));s.textContent=lab(k)+(x?(ja?'。':n==null?'. ':', ')+x:'');ans.append(s)};
+cal.onpointermove=e=>{const k=e.target.dataset?.k;if(!k)return tip();const i=e.target;tip(i.offsetLeft+i.offsetWidth/2,i.offsetTop-6,`${lab(k)} ${txt(D.daily[k])}`)};cal.onpointerleave=()=>tip();cal.onclick=e=>e.target.dataset?.k&&show(e.target.dataset.k);inp.onchange=()=>inp.value&&show(inp.value);
+// 最初は「明日のちょうど1年前」に近い、記録のある日を出す
+{const ks=Object.keys(D.daily).filter(k=>k>=D.from);show(D.daily[D.from]!=null?D.from:ks.at(-1))}
+// 時刻のグラフ
+const hb=$('hours');if(hb){const el=(p,t,a,x)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e)},s=document.createElementNS(N,'svg');hb.append(s);const T=mkTip(hb),H=340,ks=Object.keys(D.hours),L=ks.at(-1),hm=h=>{const m=Math.round(h*60);return`${Math.floor(m/60)}:${pad(m%60)}`};
+ const ro=new ResizeObserver(()=>{const w=hb.clientWidth,x=h=>46+(h-6)/16*(w-92),y=v=>H-30-v/1000*(H-50);s.replaceChildren();s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';
+  for(const v of[0,500,1000]){el(s,'line',{x1:46,x2:w,y1:y(v),y2:y(v),stroke:'var(--line)'});el(s,'text',{x:38,y:y(v)+4,'text-anchor':'end'},f(v))}
+  for(let h=6;h<=22;h+=w<560?4:2)el(s,'text',{x:x(h),y:H-8,'text-anchor':'middle'},ja?h+'時':h+':00');
+  for(const k of ks){const p=D.hours[k].filter(a=>a[0]>=6),on=k===L;if(!p.length)continue;el(s,'path',{d:'M'+p.map(a=>x(a[0]).toFixed(1)+' '+y(a[1]).toFixed(1)).join('L'),fill:'none',stroke:on?'var(--red)':'var(--c2)','stroke-width':on?3:1.5,'stroke-linejoin':'round'});if(on){const e=p.at(-1);el(s,'circle',{cx:x(e[0]),cy:y(e[1]),r:5,fill:'var(--red)',stroke:'#fff','stroke-width':2});el(s,'text',{x:x(e[0])+10,y:y(e[1])-9,style:'fill:var(--ink);font-weight:700'},f(e[1])+D.t.left_mark)}}
+  s.onpointermove=s.onpointerdown=e=>{const r=s.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let b,bd=1e9;for(const k of ks)for(const a of D.hours[k]){const d=(x(a[0])-mx)**2+(y(a[1])-my)**2/4;if(d<bd){bd=d;b=[k,a]}}if(b)T(x(b[1][0]),y(b[1][1])-10,`${lab(b[0])} ${hm(b[1][0])} ${f(b[1][1])}${D.t.left_mark}`)};s.onpointerleave=()=>T()});ro.observe(hb)}
 }</script>
 </body></html>

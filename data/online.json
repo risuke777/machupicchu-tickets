@@ -1,7 +1,10 @@
 {
  "date": "2026-12-20",
  "time": "17:15",
- "lead": "人気の2-Aと2-Bは、12月分がもうありません。1月も21日ごろまで売り切れです。2月以降はどのルートもほぼ全日買えます。",
+ "lead": {
+  "ja": "人気の2-Aと2-Bは、12月分がもうありません。1月も21日ごろまで売り切れです。2月以降はどのルートもほぼ全日買えます。",
+  "en": "The popular routes 2-A and 2-B are gone for December, and for January until about the 21st. From February, nearly every day is open on every route."
+ },
  "days": {
   "12月": 12,
   "1月": 31,
@@ -52,5 +55,12 @@
    "3月": 31,
    "4月": 30
   }
+ },
+ "months": {
+  "12月": "Dec",
+  "1月": "Jan",
+  "2月": "Feb",
+  "3月": "Mar",
+  "4月": "Apr"
  }
 }

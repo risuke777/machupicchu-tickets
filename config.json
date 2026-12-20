@@ -4,45 +4,128 @@
     "buy": "https://tuboleto.cultura.pe/llaqta_machupicchu",
     "live": "https://tuboleto.cultura.pe/disponibilidad/llaqta_machupicchu"
   },
-  "partners": [
-    {
-      "name": "VELTRA",
-      "label": "VELTRAで入場券を見る",
-      "url": "https://www.veltra.com/jp/latin_america/peru/a/186813",
-      "note": "日本語で入場券だけを手配できます。予約が確定したあとのキャンセルは全額負担です。",
-      "affiliate": false,
-      "enabled": true
-    },
-    {
-      "name": "GetYourGuide",
-      "label": "GetYourGuideでツアーを見る",
-      "url": "https://www.getyourguide.com/ja-jp/s/?q=Machu%20Picchu",
-      "note": "クスコ発の列車付きや、ガイド付きのツアーを探すとき向きです。",
-      "affiliate": false,
-      "enabled": true
-    },
-    {
-      "name": "Trip.com",
-      "label": "Trip.comで見る",
-      "url": "",
-      "note": "ホテルや航空券とまとめて予約したい人向きです。",
-      "affiliate": true,
-      "enabled": false
-    }
-  ],
+  "partners": {
+    "ja": [
+      {
+        "name": "VELTRA",
+        "label": "VELTRAで入場券を見る",
+        "url": "https://www.veltra.com/jp/latin_america/peru/a/186813",
+        "note": "日本語で入場券だけを手配できます。予約が確定したあとのキャンセルは全額負担です。",
+        "affiliate": false,
+        "enabled": true
+      },
+      {
+        "name": "GetYourGuide",
+        "label": "GetYourGuideでツアーを見る",
+        "url": "https://www.getyourguide.com/ja-jp/s/?q=Machu%20Picchu",
+        "note": "クスコ発の列車付きや、ガイド付きのツアーを探すとき向きです。",
+        "affiliate": false,
+        "enabled": true
+      },
+      {
+        "name": "Trip.com",
+        "label": "Trip.comで見る",
+        "url": "",
+        "note": "ホテルや航空券とまとめて予約したい人向きです。",
+        "affiliate": true,
+        "enabled": false
+      }
+    ],
+    "en": [
+      {
+        "name": "GetYourGuide",
+        "label": "Tours on GetYourGuide",
+        "url": "https://www.getyourguide.com/s/?q=Machu%20Picchu",
+        "note": "Guided visits and day trips from Cusco with the train included.",
+        "affiliate": false,
+        "enabled": true
+      },
+      {
+        "name": "Headout",
+        "label": "Entry + guide on Headout",
+        "url": "https://www.headout.com/machu-picchu-tickets/from-aguas-calientes-machu-picchu-entry-with-guided-tour-round-trip-transfer-e-39117/",
+        "note": "Entry, a guide and the bus from Aguas Calientes. It can’t be cancelled or moved.",
+        "affiliate": false,
+        "enabled": true
+      }
+    ]
+  },
   "high_season_entry": [
-    ["2026-01-01", "2026-01-01"],
-    ["2026-04-02", "2026-04-05"],
-    ["2026-06-19", "2026-11-02"],
-    ["2026-12-30", "2027-01-03"],
-    ["2027-03-25", "2027-03-28"],
-    ["2027-06-19", "2027-11-02"],
-    ["2027-12-29", "2027-12-31"]
+    [
+      "2026-01-01",
+      "2026-01-01"
+    ],
+    [
+      "2026-04-02",
+      "2026-04-05"
+    ],
+    [
+      "2026-06-19",
+      "2026-11-02"
+    ],
+    [
+      "2026-12-30",
+      "2027-01-03"
+    ],
+    [
+      "2027-03-25",
+      "2027-03-28"
+    ],
+    [
+      "2027-06-19",
+      "2027-11-02"
+    ],
+    [
+      "2027-12-29",
+      "2027-12-31"
+    ]
   ],
   "online_release": [
-    ["2026-12-21", "5月1日〜15日"],
-    ["2026-12-22", "5月16日〜31日"],
-    ["2026-12-23", "6月"],
-    ["2026-12-24", "7月"]
+    [
+      "2026-12-21",
+      "5月1日〜15日",
+      "1–15 May"
+    ],
+    [
+      "2026-12-22",
+      "5月16日〜31日",
+      "16–31 May"
+    ],
+    [
+      "2026-12-23",
+      "6月",
+      "in June"
+    ],
+    [
+      "2026-12-24",
+      "7月",
+      "in July"
+    ]
+  ],
+  "photos": [
+    {
+      "file": "hero",
+      "title": "80 - Machu Picchu - Juin 2009",
+      "by": "Martin St-Amant (S23678)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "src": "https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg"
+    },
+    {
+      "file": "town",
+      "title": "Aguas Calientes, Cuzco, Perú, 2015-07-30, DD 69",
+      "by": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "src": "https://commons.wikimedia.org/wiki/File:Aguas_Calientes,_Cuzco,_Per%C3%BA,_2015-07-30,_DD_69.JPG"
+    },
+    {
+      "file": "terraces",
+      "title": "Llama on Machu Picchu's terraces",
+      "by": "Antón Jáuregui",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "https://commons.wikimedia.org/wiki/File:Llama_on_Machu_Picchu%27s_terraces_(Unsplash).jpg"
+    }
   ]
 }
