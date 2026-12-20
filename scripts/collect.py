@@ -52,8 +52,15 @@ def read_page():
             page = b.new_page(locale="es-PE", timezone_id="America/Lima")
             page.goto(PAGE, wait_until="domcontentloaded", timeout=60000)
             page.locator("main", has_text="DISPONIBLES").first.wait_for(timeout=45000)
-            page.wait_for_timeout(3000)
-            return parse_page(page.locator("main").first.text_content())
+            text = ""
+            for _ in range(8):  # 数字は画面の枠より少し遅れて入る
+                page.wait_for_timeout(2500)
+                text = page.locator("main").first.text_content() or ""
+                entry, routes = parse_page(text)
+                if len(routes) >= 6:
+                    return entry, routes
+            print("page text:", re.sub(r"\s+", " ", text)[:700], file=sys.stderr)
+            return parse_page(text)
         finally:
             b.close()
 
