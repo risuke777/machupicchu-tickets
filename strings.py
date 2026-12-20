@@ -7,6 +7,17 @@ ROUTES = {
     "en": {"1-A": "Machu Picchu Mountain", "1-B": "Upper Terrace", "2-A": "Classic", "2-B": "Lower Terrace", "3-A": "Huayna Picchu", "3-B": "Royalty"},
 }
 
+# p=定番の写真 w=遺跡の中を歩く c=山に登る
+ATTR = {"1-A": "pc", "1-B": "p", "2-A": "pw", "2-B": "pw", "3-A": "wc", "3-B": "w"}
+ABOUT = {
+    "ja": {"1-A": "上のテラスから定番の写真を撮り、山頂まで登る", "1-B": "上のテラスから定番の写真を撮る。遺跡の中には入れない",
+           "2-A": "定番の写真を撮り、遺跡の中も歩く。一番人気", "2-B": "2-Aとほぼ同じ。写真を撮る場所が少し違う",
+           "3-A": "とがった山に登り、遺跡の下側を歩く。定番の写真は撮れない", "3-B": "遺跡の下側を歩く。定番の写真は撮れない"},
+    "en": {"1-A": "Classic photo from the upper terrace, then a climb to the summit", "1-B": "Classic photo from the upper terrace. You don’t enter the ruins",
+           "2-A": "Classic photo and a walk through the ruins. The most popular", "2-B": "Almost the same as 2-A, with a slightly different photo spot",
+           "3-A": "Climb the pointed peak and walk the lower ruins. No classic photo", "3-B": "Walk the lower ruins. No classic photo"},
+}
+
 T = {
 "ja": {
     "title": "マチュピチュのチケット売れ行き記録",
@@ -26,8 +37,13 @@ T = {
     "hours_h": "何時に何枚出たか",
     "hours_p": "線が早く1,000に届いた日ほど、早く売り切れています。赤い線がいちばん新しい日、点線は記録が途切れた時間です。",
     "hours_empty": "時刻の記録は{d}の販売分から始まります。販売が始まる現地6:00（日本20:00）を過ぎると、ここに線が伸びていきます。",
-    "routes_h": "ルート別の残り", "routes_p": "{e}。現地{t}（日本{j}）の時点。", "entry": "{d}入場分",
-    "th": ["ルート", "定員", "販売済み", "残り"], "gone": "完売",
+    "left_h": "どのチケットが残っているか", "nav_left": "残りを見る",
+    "left_all": "6ルートすべて残っています", "left_some": "残っているのは {r}", "left_none": "すべて売り切れました", "left_hit0": "この条件のルートは売り切れました", "left_no": "この条件に合うルートはありません", "left_sep": "、",
+    "left_at": "{e}入場分、現地{t}（日本{j}）の記録", "left_day": "販売日", "left_time": "時刻を動かす", "left_now": "最新に戻す",
+    "left_n": "残り{n}枚", "left_cap": "定員{n}枚", "left_few": "残りわずか", "left_out": "売り切れ", "left_hour": "現地{t}",
+    "left_f": "やりたいことで選ぶ", "left_p": "定番の写真を撮る", "left_w": "遺跡の中を歩く", "left_c": "山に登る",
+    "left_note": "村の窓口で売る分の残りです。", "left_note2": "オンラインの残りは、この下の表で見られます。",
+    "th": ["ルート"],
     "fc_h": "次の販売日の見込み", "fc_big": "<span>{d}は</span><span>{a}〜{b}枚</span>", "fc_no": "<span>{d}は</span><span>予測しません</span>",
     "fc_p": "直近7日の平均{m}枚をもとにした見込みです。同じ計算を過去{n}日分に当てはめると、5日に4日は実際の枚数が平均±{w}枚に収まりました。",
     "fc_note": "ハイシーズンは予測を出しません。毎日1,000枚の上限に届くため、本当はあと何人が欲しかったのかが数字に残らないからです。",
@@ -70,8 +86,13 @@ T = {
     "hours_h": "Tickets gone by the hour",
     "hours_p": "The sooner a line reaches 1,000, the earlier that day sold out. The red line is the latest day. Dotted stretches are gaps in the record.",
     "hours_empty": "Hourly records start with sales on {d}. Once the office opens at 6:00 am Peru time, a line will grow here.",
-    "routes_h": "Left on each route", "routes_p": "{e}, as of {t} Peru time.", "entry": "For entry on {d}",
-    "th": ["Route", "Quota", "Sold", "Left"], "gone": "Sold out",
+    "left_h": "Which tickets are left", "nav_left": "What’s left",
+    "left_all": "All six routes still have tickets", "left_some": "Still available: {r}", "left_none": "Every route has sold out", "left_hit0": "Routes that match are sold out", "left_no": "No route matches all of these", "left_sep": ", ",
+    "left_at": "For entry on {e}, recorded at {t} Peru time", "left_day": "Sales day", "left_time": "Move through the day", "left_now": "Back to latest",
+    "left_n": "{n} left", "left_cap": "of {n}", "left_few": "Almost gone", "left_out": "Sold out", "left_hour": "{t} Peru time",
+    "left_f": "Choose by what you want to do", "left_p": "Take the classic photo", "left_w": "Walk through the ruins", "left_c": "Climb a mountain",
+    "left_note": "These are tickets sold at the office in town.", "left_note2": "For online tickets, see the table below.",
+    "th": ["Route"],
     "fc_h": "What to expect next", "fc_big": "<span>{a}–{b} tickets&nbsp;</span><span>on {d}</span>", "fc_no": "No forecast for {d}",
     "fc_p": "Based on the past seven days, which averaged {m}. Run against {n} earlier days, the same method landed within {w} tickets four days out of five.",
     "fc_note": "We don’t forecast high season. Every day hits the 1,000 cap, so the numbers can’t show how many more people wanted one.",

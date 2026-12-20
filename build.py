@@ -7,7 +7,7 @@ import pathlib
 import shutil
 import statistics as st
 
-from strings import MO, ROUTES, T, WD
+from strings import ABOUT, ATTR, MO, ROUTES, T, WD
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PET = dt.timezone(dt.timedelta(hours=-5))
@@ -109,15 +109,18 @@ def page(L, cfg, daily, samples, now, site):
     else:
         fc = f'<p class="big">{t["fc_no"].format(d=day(target, L))}</p><p>{t[why]}</p>'
 
-    rt = ""
-    flat = [r for k in samples for r in samples[k] if r.get("routes")]
-    if flat:
-        r = flat[-1]
-        body = "".join(f'<tr><th scope="row"><b>{k}</b> {ROUTES[L].get(k, "")}</th><td>{c}</td><td>{c-a}</td><td><b>{a if a else t["gone"]}</b></td></tr>'
-                       for k, (c, a) in sorted(r["routes"].items()))
-        e = t["entry"].format(d=day(D(r["entry"]), L)) if r.get("entry") else ""
-        rt = (f'<section class="row"><div><h2>{t["routes_h"]}</h2><p>{t["routes_p"].format(e=e, t=hm(r["t"]), j=hm(r["t"], JST))}</p></div>'
-              f'<table class="plain"><thead><tr>{"".join(f"<th>{x}</th>" for x in t["th"])}</tr></thead><tbody>{body}</tbody></table></section>')
+    # ルート別の残り：記録した日ごとに [時刻, 各ルートの残り]
+    board, caps = {}, {}
+    for k, v in list(samples.items())[-14:]:
+        pts = []
+        for r in v:
+            if r.get("routes"):
+                x = dt.datetime.fromisoformat(r["t"])
+                caps |= {q: c for q, (c, _) in r["routes"].items()}
+                pts.append([x.strftime("%-H:%M"), x.astimezone(JST).strftime("%-H:%M"), [r["routes"].get(q, [0, 0])[1] for q in ROUTES["ja"]]])
+        if pts:
+            e = next(r["entry"] for r in reversed(v) if r.get("entry"))
+            board[k] = {"l": day(D(k), L), "e": day(D(e), L), "p": pts}
 
     on = ""
     op = ROOT / "data/online.json"
@@ -159,8 +162,9 @@ def page(L, cfg, daily, samples, now, site):
     sold = [k for k in days if daily[k] >= CAP]
     f0 = D(days[0])
     y = f"{f0.year}年{f0.month}月{f0.day}日" if L == "ja" else f"{f0.day} {MO[f0.month-1]} {f0.year}"
-    data = {"lang": L, "daily": daily, "hours": hours, "from": (today.replace(year=today.year - 1) if (today.month, today.day) != (2, 29) else today - dt.timedelta(days=365)).isoformat(),
-            "to": last, "t": {k: t[k] for k in ("cal_none", "cal_none_p", "cal_sold", "cal_n", "cal_left", "left_mark")}}
+    data = {"lang": L, "daily": daily, "hours": hours, "board": board,
+            "routes": [{"id": q, "name": ROUTES[L][q], "about": ABOUT[L][q], "a": ATTR[q], "cap": caps.get(q, 0)} for q in ROUTES[L]], "from": (today.replace(year=today.year - 1) if (today.month, today.day) != (2, 29) else today - dt.timedelta(days=365)).isoformat(),
+            "to": last, "t": {k: t[k] for k in ("cal_none", "cal_none_p", "cal_sold", "cal_n", "cal_left", "left_mark", "left_all", "left_some", "left_none", "left_sep", "left_at", "left_n", "left_cap", "left_few", "left_out", "left_hour", "left_hit0", "left_no")}}
     cr = " ".join(f'<a href="{E(x["src"])}">{E(x["by"])}</a>（<a href="{x["license_url"]}">{x["license"]}</a>）' if L == "ja" else
                   f'<a href="{E(x["src"])}">{E(x["by"])}</a> (<a href="{x["license_url"]}">{x["license"]}</a>)' for x in cfg["photos"])
     me = "" if L == "ja" else "en/"
@@ -168,9 +172,10 @@ def page(L, cfg, daily, samples, now, site):
                      f'<link rel="alternate" hreflang="x-default" href="{site}/en/">', f'<meta property="og:url" content="{site}/{me}">', f'<meta property="og:image" content="{site}/img/og.jpg">']) if site else ""
 
     v = {k: x for k, x in t.items() if isinstance(x, str)}
+    v["left_note"] += " " + t["left_note2"] if tbl else ""
     v |= {"lang": L, "up": up, "canon": canon, "lead": lead, "h1html": "".join(f"<span>{x}</span>" for x in t["h1"]),
           "other_href": "en/index.html" if L == "ja" else "../index.html", "pct": f"{shown/10:.1f}", "gauge_n": t["gauge"].format(n=f"{shown:,}"), "gauge_text": sub,
-          "week": wk, "hours": hr, "routes": rt, "forecast": fc, "online": on, "partners": plinks, "prline": pr,
+          "week": wk, "hours": hr, "forecast": fc, "online": on, "partners": plinks, "prline": pr,
           "cal_text": t["cal_p"].format(y=y, n=len(days), k=len(sold)), "keyhtml": "".join(f'<li><i class="c{i}"></i>{x}</li>' for i, x in enumerate(t["keys"])),
           "b2_text": t["b2_p_busy"] if full else t["b2_p"], "buy_url": cfg["official"]["buy"], "live_url": cfg["official"]["live"],
           "credits": cr, "updated": t["upd"].format(a=(now.strftime("%-m/%-d %-H:%M") if L == "ja" else now.strftime("%-d %b, %-H:%M")), b=now.astimezone(JST).strftime("%-m/%-d %-H:%M")),

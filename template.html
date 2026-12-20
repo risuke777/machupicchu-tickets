@@ -32,17 +32,17 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums lini
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;display:block}.hero img{object-fit:cover;object-position:50% 58%}
 .grey img{filter:grayscale(1) brightness(.62) contrast(.94)}.tint{position:absolute;inset:0;clip-path:inset(calc(100% - var(--p)*1%) 0 0 0);animation:fill 1.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes fill{from{clip-path:inset(100% 0 0 0)}}@keyframes rise{from{bottom:0;opacity:0}}
-.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,56px);font-size:15px}.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.top a:hover{text-decoration:underline}.top b{font-size:21px}.top nav{display:flex;gap:26px}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,56px);font-size:15px}.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.top a:hover{text-decoration:underline}.top b{font-size:21px}.top nav{display:flex;gap:26px;white-space:nowrap}
 h1{position:relative;z-index:2;padding:clamp(6px,3vh,40px) clamp(20px,4vw,56px) 0;font-size:clamp(34px,5.4vw,74px);line-height:1.28;text-shadow:0 1px 24px rgb(0 0 0/.35)}h1 span{display:block}
 .level{position:absolute;z-index:2;left:0;right:0;bottom:calc(var(--p)*1%);border-bottom:1px solid #fff;padding:0 clamp(20px,4vw,56px) 10px;display:flex;justify-content:flex-end;align-items:baseline;gap:14px;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both;text-shadow:0 1px 10px rgb(0 0 0/.75)}
 .level b{flex:none;font:600 clamp(38px,5vw,64px)/1 var(--head);white-space:nowrap}.level span{font-size:14px;line-height:1.5;max-width:19em;word-break:auto-phrase}
 .hero.high .level{border:0;bottom:clamp(16px,3vh,32px)}.hero.high .level::before{content:"";position:absolute;z-index:-1;inset:-60px 0 -40px;background:linear-gradient(0deg,rgb(0 0 0/.6),rgb(0 0 0/0))}
-@media(max-width:600px){.level{justify-content:flex-start}.top{font-size:14px}.top nav{gap:18px}}
+@media(max-width:600px){.level{justify-content:flex-start}.top{font-size:13px}.top nav{gap:14px}.top b{font-size:19px}}
 </style>
 <header class="hero" id="hero" style="--p:{{pct}}">
 <picture class="grey"><source media="(max-width:600px)" srcset="{{up}}img/hero-s.jpg"><img src="{{up}}img/hero.jpg" alt="" fetchpriority="high"></picture>
 <div class="tint"><picture><source media="(max-width:600px)" srcset="{{up}}img/hero-s.jpg"><img src="{{up}}img/hero.jpg" alt=""></picture></div>
-<div class="top"><a href="https://emospot.com/"><b>emospot</b></a><nav><a href="#buy">{{nav_buy}}</a><a href="{{other_href}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{other}}</a></nav></div>
+<div class="top"><a href="https://emospot.com/"><b>emospot</b></a><nav><a href="#left">{{nav_left}}</a><a href="#buy">{{nav_buy}}</a><a href="{{other_href}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{other}}</a></nav></div>
 <h1>{{h1html}}</h1>
 <p class="level"><b>{{gauge_n}}</b><span>{{gauge_text}}</span></p>
 </header>
@@ -53,6 +53,25 @@ h1{position:relative;z-index:2;padding:clamp(6px,3vh,40px) clamp(20px,4vw,56px) 
 @media(max-width:820px){.town{grid-template-columns:minmax(0,1fr);padding:0;margin-top:48px}.town div{padding:0 20px}}
 </style>
 <section><p class="lead">{{lead}}</p></section>
+<style>
+.left{display:grid;gap:22px}.left .sum{font:600 clamp(24px,3.4vw,40px)/1.4 var(--head);word-break:auto-phrase}.left .at{color:var(--sub);margin-top:4px;font-size:15px}
+.want{display:flex;flex-wrap:wrap;gap:10px;border:0;margin:0;padding:0}.want legend{padding:0;margin-bottom:8px;font-size:14px;color:var(--sub)}.want button{font:700 15px var(--body);min-height:46px;padding:6px 18px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.want button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rb li{display:grid;grid-template-columns:4.2rem minmax(0,5fr) minmax(0,4fr) 9.5rem;gap:4px 22px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}.rb li:first-child{border-top:1px solid var(--line)}
+.rb .id{font:600 30px/1 var(--head);white-space:nowrap}.rb .nm{line-height:1.5}.rb .nm b{display:block;font-size:17px}.rb .nm span{font-size:14px;color:var(--sub)}
+.rb .tr{height:16px;background:var(--c0)}.rb .tr i{display:block;height:100%;background:var(--c3);transition:width .25s}.rb .num{text-align:right;line-height:1.35;font-variant-numeric:tabular-nums}.rb .num b{display:block;font-size:21px}.rb .num span{font-size:13px;color:var(--sub)}
+.rb .few .tr i{background:var(--red)}.rb .few .num span,.rb .out .num b{color:var(--red)}.rb .few .num span{font-weight:700}.rb .out .id,.rb .out .nm{color:var(--sub)}.rb .out .id,.rb .out .nm b{text-decoration:line-through;text-decoration-thickness:1px}.rb .no{opacity:.28}
+.scrub{display:flex;flex-wrap:wrap;align-items:end;gap:14px 28px;background:#f3f5f6;padding:18px 20px}.scrub label{display:grid;gap:6px;font-size:14px;color:var(--sub)}.scrub .rg{flex:1 1 280px}.scrub .rg b{color:var(--ink);font-size:17px;margin-left:10px}.scrub input{width:100%;height:30px;margin:0;accent-color:var(--red);cursor:pointer}.scrub select,.scrub button{font:700 15px var(--body);min-height:44px;padding:6px 14px;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}.scrub button:disabled{opacity:.35}
+@media(max-width:720px){.rb li{grid-template-columns:3.3rem minmax(0,1fr) auto;gap:8px 12px;padding:15px 0}.rb .id{font-size:24px;align-self:start;padding-top:4px}.rb .tr{grid-column:2/4;grid-row:2;height:10px}.rb .num{grid-column:3;grid-row:1}.rb .num b{font-size:18px}.want button{font-size:14px;padding:6px 14px}}
+</style>
+<section class="left" id="left"><div><h2>{{left_h}}</h2></div>
+<div aria-live="polite"><p class="sum" id="lsum"></p><p class="at" id="lat"></p></div>
+<fieldset class="want"><legend>{{left_f}}</legend><button type="button" aria-pressed="false" data-a="p">{{left_p}}</button><button type="button" aria-pressed="false" data-a="w">{{left_w}}</button><button type="button" aria-pressed="false" data-a="c">{{left_c}}</button></fieldset>
+<ul class="rb" id="rb"></ul>
+<div class="scrub"><label for="lday">{{left_day}}<select id="lday"></select></label><label class="rg" for="ltime"><span>{{left_time}}<b id="lt"></b></span><input type="range" id="ltime" min="0" step="1"></label><button type="button" id="lnow">{{left_now}}</button></div>
+<p class="note">{{left_note}}</p></section>
+<style>.online thead th+th,.online td{text-align:center}.online thead th{font-size:14px;line-height:1.3;vertical-align:bottom}.online td{font-weight:700;white-space:nowrap;border:2px solid #fff;padding:12px 4px}.online .ok{background:#eef1f3}.online .few{background:var(--c1)}.online .none{background:var(--red);color:#fff}.online+.note{margin-top:12px}.rel{margin-top:22px;display:grid;gap:8px}.rel li{border-bottom:1px solid var(--line);padding:7px 0;font-size:15px}.rel b{display:inline-block;min-width:6.4em}
+@media(max-width:600px){.online{font-size:13px}.online th b{display:block}.online td{padding:10px 1px}.online thead th{font-size:13px}.online thead small{font-size:11px}}</style>
+{{online}}
 <figure class="town"><img src="{{up}}img/town.jpg" alt="{{town_alt}}" loading="lazy"><div><h2>{{town_h}}</h2><p>{{town_p}}</p></div></figure>
 <style>
 .week th{white-space:nowrap;width:7.2em;font-weight:700}.week .bar{width:auto}.week .bar i{display:block;height:14px;background:var(--c3)}.week .n{width:3.6em;text-align:right;font-weight:700;font-size:20px;line-height:1.3}.week .st{width:14em;white-space:nowrap;padding-left:22px;font-size:14px;color:var(--sub)}.week .full i{background:var(--red)}.week .full .st{color:var(--red);font-weight:700}
@@ -61,7 +80,6 @@ h1{position:relative;z-index:2;padding:clamp(6px,3vh,40px) clamp(20px,4vw,56px) 
 <section class="row"><div><h2>{{week_h}}</h2><p>{{week_p}}</p></div><table class="week"><tbody>{{week}}</tbody></table></section>
 <style>.chart{position:relative}.chart svg{display:block;width:100%;overflow:visible}.chart text{font:13px var(--body);fill:var(--sub)}.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:6px 10px;white-space:nowrap;transform:translate(-50%,-100%);display:none}.soon{font:600 clamp(19px,2vw,24px)/1.7 var(--head);max-width:28em;word-break:auto-phrase}.plain td,.plain thead th+th{text-align:right}.plain thead th{font-size:13px;color:var(--sub)}.plain td{font-size:17px}</style>
 <section class="row"><div><h2>{{hours_h}}</h2>{{hours}}</section>
-{{routes}}
 <style>.big{font-size:clamp(32px,5.2vw,64px);line-height:1.3}.big span{display:inline-block}.fc p:not(.big){max-width:44em}.fc{display:grid;gap:14px}</style>
 <section class="fc"><h2>{{fc_h}}</h2>{{forecast}}<p class="note">{{fc_note}}</p></section>
 <style>
@@ -75,9 +93,6 @@ h1{position:relative;z-index:2;padding:clamp(6px,3vh,40px) clamp(20px,4vw,56px) 
 <section><h2>{{cal_h}}</h2><p style="max-width:44em;margin-top:12px">{{cal_text}}</p>
 <div class="pick"><label for="date">{{cal_label}}<input type="date" id="date"></label><p class="ans" id="ans" aria-live="polite"></p></div>
 <div class="cal" id="cal"></div><ul class="keys">{{keyhtml}}</ul></section>
-<style>.online thead th+th,.online td{text-align:center}.online thead th{font-size:14px;line-height:1.3;vertical-align:bottom}.online td{font-weight:700;white-space:nowrap;border:2px solid #fff;padding:12px 4px}.online .ok{background:#eef1f3}.online .few{background:var(--c1)}.online .none{background:var(--red);color:#fff}.online+.note{margin-top:12px}.rel{margin-top:22px;display:grid;gap:8px}.rel li{border-bottom:1px solid var(--line);padding:7px 0;font-size:15px}.rel b{display:inline-block;min-width:6.4em}
-@media(max-width:600px){.online{font-size:13px}.online th b{display:block}.online td{padding:10px 1px}.online thead th{font-size:13px}.online thead small{font-size:11px}}</style>
-{{online}}
 <style>
 .buy{position:relative;margin-top:112px;color:#fff;background:#0b2135 url({{up}}img/terraces.jpg) 100% 100%/cover no-repeat}.buy::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(6 22 38/.86) 0,rgb(6 22 38/.72) 48%,rgb(6 22 38/0) 78%)}
 .buy>div{position:relative;max-width:1180px;margin:0 auto;padding:104px 24px 120px}.buy h2{max-width:14em}.buy ol{margin-top:40px;display:grid;gap:40px;max-width:600px}.buy li>p{margin:8px 0 16px}.buy h3{font-size:22px}
@@ -101,6 +116,18 @@ const hero=$('hero');if(+getComputedStyle(hero).getPropertyValue('--p')>56)hero.
 const lv=n=>n==null?5:n>=1000?4:n>=800?3:n>=600?2:n>=400?1:0;
 const txt=n=>n==null?D.t.cal_none:n>=1000?D.t.cal_sold:D.t.cal_n.replace('{n}',f(n));
 const mkTip=b=>{const t=document.createElement('div');t.className='tip';b.append(t);return(x,y,s)=>{if(s==null){t.style.display='none';return}t.textContent=s;t.style.display='block';const w=t.offsetWidth/2;t.style.left=Math.min(Math.max(x,w),b.clientWidth-w)+'px';t.style.top=y+'px'}};
+// ルート別の残り
+{const B=D.board,days=Object.keys(B),sec=$('left');if(!days.length)sec.remove();else{
+ const sel=$('lday'),rg=$('ltime'),now=$('lnow'),ul=$('rb'),want=new Set(),T=D.t,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ for(const k of [...days].reverse()){const o=el('option','',B[k].l);o.value=k;sel.append(o)}
+ const rows=D.routes.map(r=>{const li=el('li'),nm=el('div','nm'),tr=el('div','tr'),bar=el('i'),num=el('div','num'),b=el('b'),s=el('span');nm.append(el('b','',r.name),el('span','',r.about));tr.append(bar);num.append(b,s);li.append(el('span','id',r.id),nm,tr,num);ul.append(li);return{r,li,bar,b,s}});
+ const draw=()=>{const d=B[sel.value],p=d.p[+rg.value],ok=[];let m=0;rows.forEach(({r,li,bar,b,s},i)=>{const n=p[2][i],few=n>0&&n<=r.cap*.2,hit=[...want].every(a=>r.a.includes(a));if(hit){m++;if(n>0)ok.push(r.id)}li.className=(n===0?'out':few?'few':'')+(hit?'':' no');bar.style.width=(r.cap?n/r.cap*100:0)+'%';b.textContent=n===0?T.left_out:T.left_n.replace('{n}',f(n));s.textContent=few?T.left_few:T.left_cap.replace('{n}',f(r.cap))});
+  $('lsum').textContent=!m?T.left_no:!ok.length?(want.size?T.left_hit0:T.left_none):ok.length===6?T.left_all:T.left_some.replace('{r}',ok.map(x=>x.replace('-','\u2011')).join(T.left_sep));
+  $('lat').textContent=T.left_at.replace('{e}',d.e).replace('{t}',p[0]).replace('{j}',p[1]);$('lt').textContent=T.left_hour.replace('{t}',p[0]);rg.setAttribute('aria-valuetext',p[0]);now.disabled=sel.value===days.at(-1)&&+rg.value===d.p.length-1};
+ const pick=k=>{sel.value=k;rg.max=B[k].p.length-1;rg.value=rg.max;draw()};
+ sel.onchange=()=>pick(sel.value);rg.oninput=draw;now.onclick=()=>pick(days.at(-1));
+ for(const b of sec.querySelectorAll('.want button'))b.onclick=()=>{const a=b.dataset.a,on=!want.has(a);on?want.add(a):want.delete(a);b.setAttribute('aria-pressed',on);draw()};
+ pick(days.at(-1))}}
 // カレンダー
 const cal=$('cal'),[fy,fm]=P(D.from),[ty,tm]=P(D.to),pad=n=>String(n).padStart(2,'0'),cells={};
 const row=h=>{const r=document.createElement('div');r.className='m'+(h?' h':'');r.append(document.createElement('span'));cal.append(r);return r};
