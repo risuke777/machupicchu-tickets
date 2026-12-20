@@ -161,6 +161,13 @@ def page(L, cfg, daily, samples, now, site):
 
     sold = [k for k in days if daily[k] >= CAP]
     f0 = D(days[0])
+    # 売り切れが10日以上あった月（直近1年）
+    cnt = {}
+    for k in sold:
+        if D(k) > today - dt.timedelta(days=365):
+            cnt[int(k[5:7])] = cnt.get(int(k[5:7]), 0) + 1
+    busy = [m for m in sorted(cnt) if cnt[m] >= 10] or sorted(cnt)
+    busy = "、".join(f"{m}月" for m in busy) if L == "ja" else ", ".join(MO[m - 1] for m in busy)
     y = f"{f0.year}年{f0.month}月{f0.day}日" if L == "ja" else f"{f0.day} {MO[f0.month-1]} {f0.year}"
     data = {"lang": L, "daily": daily, "hours": hours, "board": board,
             "routes": [{"id": q, "name": ROUTES[L][q], "about": ABOUT[L][q], "a": ATTR[q], "cap": caps.get(q, 0)} for q in ROUTES[L]], "from": (today.replace(year=today.year - 1) if (today.month, today.day) != (2, 29) else today - dt.timedelta(days=365)).isoformat(),
@@ -176,7 +183,7 @@ def page(L, cfg, daily, samples, now, site):
     v |= {"lang": L, "up": up, "canon": canon, "lead": lead, "h1html": "".join(f"<span>{x}</span>" for x in t["h1"]),
           "other_href": "en/index.html" if L == "ja" else "../index.html", "pct": f"{shown/10:.1f}", "gauge_n": t["gauge"].format(n=f"{shown:,}"), "gauge_text": sub,
           "week": wk, "hours": hr, "forecast": fc, "online": on, "partners": plinks, "prline": pr,
-          "cal_text": t["cal_p"].format(y=y, n=len(days), k=len(sold)), "keyhtml": "".join(f'<li><i class="c{i}"></i>{x}</li>' for i, x in enumerate(t["keys"])),
+          "cal_text": t["cal_p"].format(y=y, n=len(days), k=len(sold), m=busy or "-"), "keyhtml": "".join(f'<li><i class="c{i}"></i>{x}</li>' for i, x in enumerate(t["keys"])),
           "b2_text": t["b2_p_busy"] if full else t["b2_p"], "buy_url": cfg["official"]["buy"], "live_url": cfg["official"]["live"],
           "credits": cr, "updated": t["upd"].format(a=(now.strftime("%-m/%-d %-H:%M") if L == "ja" else now.strftime("%-d %b, %-H:%M")), b=now.astimezone(JST).strftime("%-m/%-d %-H:%M")),
           "data": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}

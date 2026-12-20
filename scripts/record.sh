@@ -6,8 +6,13 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 started=$(date +%s)
 mins() { echo $((10#$(date +%H) * 60 + 10#$(date +%M))); }
 
+miss=0
 once() {
-  python scripts/collect.py || echo "今回は読めませんでした"
+  if python scripts/collect.py; then miss=0; else
+    miss=$((miss + 1)); echo "今回は読めませんでした（連続${miss}回）"
+    # 続けて読めないときは失敗で終わる。GitHubから本人にメールが届く
+    [ "$miss" -ge 12 ] && { echo "::error::公式ページを12回続けて読めませんでした"; exit 1; }
+  fi
   git add data
   git diff --cached --quiet && return
   git commit -qm "data: $(date -u +%FT%H:%MZ)"
@@ -28,3 +33,12 @@ while [ "$(mins)" -lt 1380 ]; do
   sleep $((step * 60 - $(date +%s) % (step * 60) + 5))
 done
 once
+# 朝の起動が遅れて売り始めを取りこぼした日は、失敗扱いにしてメールで知らせる
+python - <<'PY'
+import datetime as dt, json, pathlib, sys
+p = pathlib.Path(f"data/samples/{dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()}.json")
+t = [r["t"][11:16] for r in json.loads(p.read_text())] if p.exists() else []
+first = next((x for x in t if x >= "06:00"), None)
+if first is None or first > "07:00":
+    sys.exit(f"::error::今日の最初の記録が {first} でした。朝の自動起動が遅れています")
+PY
