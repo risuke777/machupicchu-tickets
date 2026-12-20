@@ -1,0 +1,58 @@
+name: Record and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 現地 6:00〜22:59（UTC 11:00〜翌3:59）を15分おき。販売開始直後だけ細かく見る
+    - cron: "4,12,19,27,34,42,49,57 11-13 * * *"
+    - cron: "7,22,37,52 14-23 * * *"
+    - cron: "7,22,37,52 0-3 * * *"
+    # 1日の確定値
+    - cron: "20 5 * * *"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: github.event_name != 'push'
+        run: pip install playwright==1.49.1
+      - name: 公式の残数を1件記録
+        if: github.event_name != 'push'
+        run: python scripts/collect.py
+      - name: 記録を保存
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "data: $(date -u +%FT%H:%MZ)"
+          git pull --rebase origin main && git push
+      - name: ページを作る
+        env:
+          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+        run: python build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
