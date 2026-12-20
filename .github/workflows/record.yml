@@ -1,0 +1,39 @@
+name: Record
+
+# 1回起動すれば、その日の販売終了（現地23:00）まで記録し続ける。
+# GitHubの定期実行は遅れたり飛んだりするので、起動のきっかけを1日に何度も置く。
+# すでに動いていれば次の1件が待機し、終わりしだい引き継ぐ。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 10 * * *"
+    - cron: "8,38 11-13 * * *"
+    - cron: "23 14-23 * * *"
+    - cron: "23 0-3 * * *"
+    - cron: "20 5 * * *" # 前日の確定値
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: record
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.49.1
+      - name: 販売終了まで記録
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: America/Lima
+        run: bash scripts/record.sh
