@@ -51,9 +51,9 @@ def read_page():
         try:
             page = b.new_page(locale="es-PE", timezone_id="America/Lima")
             page.goto(PAGE, wait_until="domcontentloaded", timeout=60000)
-            page.wait_for_function("/DISPONIBLES/.test(document.querySelector('main')?.textContent||'')", timeout=45000)
+            page.locator("main", has_text="DISPONIBLES").first.wait_for(timeout=45000)
             page.wait_for_timeout(3000)
-            return parse_page(page.locator("main").first.evaluate("e => e.textContent"))
+            return parse_page(page.locator("main").first.text_content())
         finally:
             b.close()
 
