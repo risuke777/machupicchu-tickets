@@ -177,7 +177,7 @@ def page(L, cfg, daily, samples, now, site):
     me = "" if L == "ja" else "en/"
     sep = "、" if L == "ja" else ", "
     # 30秒でわかる結論
-    sv = [t["sum_v"][0], t["sum_v"][1].format(n=f"{daily[hi]:,}", k=(f"{len(full)}日" if L == "ja" else f"{len(full)} days") if full else ("0日" if L == "ja" else "none")), t["sum_v"][2].format(m=busy or "-")]
+    sv = [t["sum_v"][0], t["sum_v"][1].format(n=f"{daily[hi]:,}", k=len(full) if L == "ja" else (f"{len(full)} days" if full else "none")), t["sum_v"][2].format(m=busy or "-")]
     summary = f'<dl class="sum"><dt class="h">{t["sum_h"]}</dt>' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in zip(t["sum_k"], sv)) + "</dl>"
     # よくある質問（答えは毎回記録から作る）
     qa = [(t["q1"], t["a1"])]
