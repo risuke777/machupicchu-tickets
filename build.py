@@ -159,6 +159,11 @@ def page(L, cfg, daily, samples, now, site):
             hours[k] = pts
     hr = f'<p>{t["hours_p"]}</p></div><div class="chart" id="hours"></div>' if hours else f'</div><p class="soon">{t["hours_empty"].format(d=day(today, L))}</p>'
 
+    data = {"lang": L, "daily": daily, "hours": hours, "board": board,
+            "routes": [{"id": q, "name": ROUTES[L][q], "about": ABOUT[L][q], "a": ATTR[q], "cap": caps.get(q, 0)} for q in ROUTES[L]], "from": (today.replace(year=today.year - 1) if (today.month, today.day) != (2, 29) else today - dt.timedelta(days=365)).isoformat(),
+            "to": last, "t": {k: t[k] for k in ("cal_none", "cal_none_p", "cal_sold", "cal_n", "cal_left", "left_mark", "left_all", "left_some", "left_none", "left_sep", "left_at", "left_n", "left_cap", "left_few", "left_out", "left_hour", "left_hit0", "left_no")}}
+    cr = " ".join(f'<a href="{E(x["src"])}">{E(x["by"])}</a>（<a href="{x["license_url"]}">{x["license"]}</a>）' if L == "ja" else
+                  f'<a href="{E(x["src"])}">{E(x["by"])}</a> (<a href="{x["license_url"]}">{x["license"]}</a>)' for x in cfg["photos"])
     sold = [k for k in days if daily[k] >= CAP]
     f0 = D(days[0])
     # 売り切れが10日以上あった月（直近1年）
@@ -169,18 +174,54 @@ def page(L, cfg, daily, samples, now, site):
     busy = [m for m in sorted(cnt) if cnt[m] >= 10] or sorted(cnt)
     busy = "、".join(f"{m}月" for m in busy) if L == "ja" else ", ".join(MO[m - 1] for m in busy)
     y = f"{f0.year}年{f0.month}月{f0.day}日" if L == "ja" else f"{f0.day} {MO[f0.month-1]} {f0.year}"
-    data = {"lang": L, "daily": daily, "hours": hours, "board": board,
-            "routes": [{"id": q, "name": ROUTES[L][q], "about": ABOUT[L][q], "a": ATTR[q], "cap": caps.get(q, 0)} for q in ROUTES[L]], "from": (today.replace(year=today.year - 1) if (today.month, today.day) != (2, 29) else today - dt.timedelta(days=365)).isoformat(),
-            "to": last, "t": {k: t[k] for k in ("cal_none", "cal_none_p", "cal_sold", "cal_n", "cal_left", "left_mark", "left_all", "left_some", "left_none", "left_sep", "left_at", "left_n", "left_cap", "left_few", "left_out", "left_hour", "left_hit0", "left_no")}}
-    cr = " ".join(f'<a href="{E(x["src"])}">{E(x["by"])}</a>（<a href="{x["license_url"]}">{x["license"]}</a>）' if L == "ja" else
-                  f'<a href="{E(x["src"])}">{E(x["by"])}</a> (<a href="{x["license_url"]}">{x["license"]}</a>)' for x in cfg["photos"])
     me = "" if L == "ja" else "en/"
+    sep = "、" if L == "ja" else ", "
+    # 30秒でわかる結論
+    sv = [t["sum_v"][0], t["sum_v"][1].format(n=f"{daily[hi]:,}", k=(f"{len(full)}日" if L == "ja" else f"{len(full)} days") if full else ("0日" if L == "ja" else "none")), t["sum_v"][2].format(m=busy or "-")]
+    summary = f'<dl class="sum"><dt class="h">{t["sum_h"]}</dt>' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in zip(t["sum_k"], sv)) + "</dl>"
+    # よくある質問（答えは毎回記録から作る）
+    qa = [(t["q1"], t["a1"])]
+    timed = [(k, sellout(v)) for k, v in samples.items() if sellout(v)]
+    if timed:
+        a2 = t["a2_t"].format(x=sep.join(f"{day(D(k), L)} {hm(s_[1])}" for k, s_ in timed[-5:]))
+    else:
+        s0 = min(samples) if samples else today.isoformat()
+        a2 = t["a2_n"].format(s=day(D(s0), L), d=day(D(sold[-1]), L) if sold else "-")
+    qa.append((t["q2"], a2 + ("" if L == "ja" else " ") + t["a2_e"].format(m=busy or "-")))
+    qa.append((t["q3"], t["a3"].format(y=y, n=len(days), k=len(sold), m=busy or "-")))
+    if caps:
+        qa.append((t["q4"], t["a4"].format(x=sep.join(f"{q} {ROUTES[L][q]} {caps[q]}" + ("枚" if L == "ja" else "") for q in ROUTES[L] if q in caps))))
+    lastb = board[max(board)]["p"][-1] if board else None
+    if lastb:
+        sold_r = {q: caps.get(q, 0) - n for q, n in zip(ROUTES[L], lastb[2])}
+        tot = sum(sold_r.values())
+        if tot >= 50:
+            q = max(sold_r, key=sold_r.get)
+            qa.append((t["q5"], t["a5"].format(d=board[max(board)]["e"], n=f"{tot:,}", k=f"{sold_r[q]:,}", r=q, nm=ROUTES[L][q])))
+    qa.append((t["q6"], t["a6"]))
+    if errs:
+        qa.append((t["q7"], t["a7"].format(n=len(errs), w=round(w))))
+    qa.append((t["q8"], t["a8"]))
+    faq = f'<section class="faq" id="faq"><h2>{t["faq_h"]}</h2><div>' + "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in qa) + "</div></section>"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": t["title"], "description": t["desc"], "inLanguage": L, "dateModified": now.isoformat(timespec="minutes"),
+         "isPartOf": {"@type": "WebSite", "name": "emospot", "url": "https://emospot.com/"},
+         "about": {"@type": "TouristAttraction", "name": "Machu Picchu", "sameAs": "https://www.wikidata.org/wiki/Q676203"}},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in qa]},
+        {"@type": "Dataset", "name": t["title"], "description": t["jl_desc"], "temporalCoverage": f"{days[0]}/{last}",
+         "creator": {"@type": "Organization", "name": "emospot", "url": "https://emospot.com/"},
+         "isBasedOn": cfg["official"]["live"], "variableMeasured": ["queue numbers handed out per day", "tickets left per route"]}]}
+    if site:
+        for g in ld["@graph"][:1]:
+            g["url"] = f"{site}/{me}"
+        ld["@graph"][2]["distribution"] = {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{site}/data/daily.json"}
+    jsonld = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
     canon = "".join([f'<link rel="canonical" href="{site}/{me}">', f'<link rel="alternate" hreflang="ja" href="{site}/">', f'<link rel="alternate" hreflang="en" href="{site}/en/">',
                      f'<link rel="alternate" hreflang="x-default" href="{site}/en/">', f'<meta property="og:url" content="{site}/{me}">', f'<meta property="og:image" content="{site}/img/og.jpg">']) if site else ""
 
     v = {k: x for k, x in t.items() if isinstance(x, str)}
     v["left_note"] += " " + t["left_note2"] if tbl else ""
-    v |= {"lang": L, "up": up, "canon": canon, "lead": lead, "h1html": "".join(f"<span>{x}</span>" for x in t["h1"]),
+    v |= {"summary": summary, "faq": faq, "jsonld": jsonld, "lang": L, "up": up, "canon": canon, "lead": lead, "h1html": "".join(f"<span>{x}</span>" for x in t["h1"]),
           "other_href": "en/index.html" if L == "ja" else "../index.html", "pct": f"{shown/10:.1f}", "gauge_n": t["gauge"].format(n=f"{shown:,}"), "gauge_text": sub,
           "week": wk, "hours": hr, "forecast": fc, "online": on, "partners": plinks, "prline": pr,
           "cal_text": t["cal_p"].format(y=y, n=len(days), k=len(sold), m=busy or "-"), "keyhtml": "".join(f'<li><i class="c{i}"></i>{x}</li>' for i, x in enumerate(t["keys"])),
@@ -207,6 +248,13 @@ def main():
     shutil.copytree(ROOT / "img", dist / "img")
     (dist / "index.html").write_text(page("ja", cfg, daily, samples, now, site), "utf-8")
     (dist / "en/index.html").write_text(page("en", cfg, daily, samples, now, site), "utf-8")
+    (dist / "data").mkdir()
+    (dist / "data/daily.json").write_text(json.dumps(daily), "utf-8")
+    if site:
+        lm = now.date().isoformat()
+        (dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(
+            f'<url><loc>{site}/{p}</loc><lastmod>{lm}</lastmod><changefreq>hourly</changefreq><xhtml:link rel="alternate" hreflang="ja" href="{site}/"/><xhtml:link rel="alternate" hreflang="en" href="{site}/en/"/></url>\n' for p in ("", "en/")) + "</urlset>\n", "utf-8")
+        (dist / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site}/sitemap.xml\n", "utf-8")
     print("built", list(daily)[-1], "days", len(daily), "samples", sum(map(len, samples.values())))
 
 

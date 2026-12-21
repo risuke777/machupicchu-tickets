@@ -8,6 +8,7 @@
 <meta name="description" content="{{desc}} {{lead}}">
 <meta property="og:title" content="{{title}}"><meta property="og:description" content="{{lead}}"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">{{canon}}
+{{jsonld}}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e0342f'/%3E%3Cpath d='M3 26 13 8l4 6 2-3 10 15z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Spectral:wght@500;600&family=Public+Sans:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
@@ -52,7 +53,8 @@ h1{position:relative;z-index:2;padding:clamp(6px,3vh,40px) clamp(20px,4vw,56px) 
 .town{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,72px);align-items:end;margin-top:72px;padding-right:max(24px,calc((100vw - 1180px)/2 + 24px))}.town img{display:block;width:100%;height:clamp(260px,44vw,600px);object-fit:cover;object-position:60% 50%}.town div{display:grid;gap:14px}
 @media(max-width:820px){.town{grid-template-columns:minmax(0,1fr);padding:0;margin-top:48px}.town div{padding:0 20px}}
 </style>
-<section><p class="lead">{{lead}}</p></section>
+<style>.sum{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}.sum .h{grid-column:1/-1;font-size:14px;font-weight:700;padding:12px 0 4px}.sum>div{padding:10px 20px 16px 0;border-bottom:1px solid var(--line)}.sum dt{font-size:13px;color:var(--sub)}.sum dd{margin:2px 0 0;font:600 clamp(18px,2vw,22px)/1.45 var(--head);word-break:auto-phrase}@media(max-width:720px){.sum{grid-template-columns:minmax(0,1fr)}.sum>div{padding:10px 0}}</style>
+<section><p class="lead">{{lead}}</p>{{summary}}</section>
 <style>
 .left{display:grid;gap:22px}.left .sum{font:600 clamp(24px,3.4vw,40px)/1.4 var(--head);word-break:auto-phrase}.left .at{color:var(--sub);margin-top:4px;font-size:15px}
 .want{display:flex;flex-wrap:wrap;gap:10px;border:0;margin:0;padding:0}.want legend{padding:0;margin-bottom:8px;font-size:14px;color:var(--sub)}.want button{font:700 15px var(--body);min-height:46px;padding:6px 18px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.want button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -104,6 +106,8 @@ h1{position:relative;z-index:2;padding:clamp(6px,3vh,40px) clamp(20px,4vw,56px) 
 <li><h3>{{b1_h}}</h3><p>{{b1_p}}</p><a class="btn main" href="{{buy_url}}" target="_blank" rel="noopener">{{b1_a}}</a></li>
 <li><h3>{{b2_h}}</h3><p>{{b2_text}}</p><a class="btn" href="{{live_url}}" target="_blank" rel="noopener">{{b2_a}}</a></li>
 <li><h3>{{b3_h}}</h3><p>{{b3_p}}</p>{{prline}}<ul class="pt">{{partners}}</ul></li></ol></div></div>
+<style>.faq>div{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.faq>div>div{border-top:1px solid var(--line);padding:20px 0 24px}.faq h3{font-size:clamp(18px,1.8vw,21px)}.faq p{margin-top:8px}@media(max-width:820px){.faq>div{grid-template-columns:minmax(0,1fr)}}</style>
+{{faq}}
 <style>.about{padding-bottom:72px!important}.about>div:last-child{display:grid;gap:14px;max-width:44em}</style>
 <section class="row about"><div><h2>{{ab_h}}</h2></div><div><p>{{ab_p}}</p><p>{{ab_p2}}</p><p><a href="https://emospot.com/">{{more}}</a></p><p class="note">{{updated}}<br>{{credit}}：{{credits}} {{mod}}</p></div></section>
 </main>
