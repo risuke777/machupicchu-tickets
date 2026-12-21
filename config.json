@@ -9,17 +9,17 @@
       {
         "name": "VELTRA",
         "label": "VELTRAで入場券を見る",
-        "url": "https://www.veltra.com/jp/latin_america/peru/a/186813",
-        "note": "日本語で入場券だけを手配できます。予約が確定したあとのキャンセルは全額負担です。",
-        "affiliate": false,
+        "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3736837&pid=892782254&vc_url=https%3A%2F%2Fwww.veltra.com%2Fjp%2Flatin_america%2Fperu%2Fctg%2F191856%3Amachupicchu_Ticket%2F",
+        "note": "日本語で入場券を手配できます。予約前に、ルート番号とキャンセル条件を確かめてください。",
+        "affiliate": true,
         "enabled": true
       },
       {
         "name": "GetYourGuide",
         "label": "GetYourGuideでツアーを見る",
-        "url": "https://www.getyourguide.com/ja-jp/s/?q=Machu%20Picchu",
+        "url": "https://click.linksynergy.com/deeplink?id=NBd7U8YSR4w&mid=53192&murl=https%3A%2F%2Fwww.getyourguide.com%2Fja-jp%2Fmachu-picchu-l1570%2F",
         "note": "クスコ発の列車付きや、ガイド付きのツアーを探すとき向きです。",
-        "affiliate": false,
+        "affiliate": true,
         "enabled": true
       },
       {
@@ -35,9 +35,9 @@
       {
         "name": "GetYourGuide",
         "label": "Tours on GetYourGuide",
-        "url": "https://www.getyourguide.com/s/?q=Machu%20Picchu",
+        "url": "https://click.linksynergy.com/deeplink?id=NBd7U8YSR4w&mid=53192&murl=https%3A%2F%2Fwww.getyourguide.com%2Fmachu-picchu-l1570%2F",
         "note": "Guided visits and day trips from Cusco with the train included.",
-        "affiliate": false,
+        "affiliate": true,
         "enabled": true
       },
       {
