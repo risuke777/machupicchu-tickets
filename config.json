@@ -23,6 +23,15 @@
         "enabled": true
       },
       {
+        "name": "Klook",
+        "label": "Klookで入場券を見る",
+        "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3736837&pid=892624134&vc_url=https%3A%2F%2Fwww.klook.com%2Fja%2Fdestination%2Fp50294207-machu-picchu%2F",
+        "pixel": "https://ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3736837&pid=892624134",
+        "note": "入場券、クスコ発のツアー、周辺のホテルをまとめて探せます。",
+        "affiliate": true,
+        "enabled": true
+      },
+      {
         "name": "Trip.com",
         "label": "Trip.comで見る",
         "url": "",
@@ -41,11 +50,12 @@
         "enabled": true
       },
       {
-        "name": "Headout",
-        "label": "Entry + guide on Headout",
-        "url": "https://www.headout.com/machu-picchu-tickets/from-aguas-calientes-machu-picchu-entry-with-guided-tour-round-trip-transfer-e-39117/",
-        "note": "Entry, a guide and the bus from Aguas Calientes. It can’t be cancelled or moved.",
-        "affiliate": false,
+        "name": "Klook",
+        "label": "Tickets and tours on Klook",
+        "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3736837&pid=892624134&vc_url=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fp50294207-machu-picchu%2F",
+        "pixel": "https://ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3736837&pid=892624134",
+        "note": "Entry tickets, tours from Cusco and nearby hotels in one place.",
+        "affiliate": true,
         "enabled": true
       }
     ]

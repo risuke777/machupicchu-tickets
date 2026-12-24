@@ -145,7 +145,7 @@ def page(L, cfg, daily, samples, now, site):
         on = f'<section>{rel}</section>'
 
     ps = [q for q in cfg["partners"][L] if q["enabled"] and q["url"]]
-    plinks = "".join(f'<li><a class="btn" href="{E(q["url"])}" target="_blank" rel="{"sponsored " if q["affiliate"] else ""}noopener">{q["label"]}</a><p>{q["note"]}</p></li>' for q in ps)
+    plinks = "".join(f'<li><a class="btn" href="{E(q["url"])}" target="_blank" rel="{"sponsored " if q["affiliate"] else ""}noopener">{q["label"]}</a>{f'<img src="{E(q["pixel"])}" width="1" height="1" alt="" style="position:absolute;opacity:0" loading="lazy">' if q.get("pixel") else ""}<p>{q["note"]}</p></li>' for q in ps)
     pr = f'<p class="note">{t["pr"]}</p>' if any(q["affiliate"] for q in ps) else ""
 
     hours = {}
