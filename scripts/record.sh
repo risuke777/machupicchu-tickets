@@ -21,7 +21,9 @@ once() {
 }
 
 now=$(mins)
-if [ "$now" -ge 1380 ] || [ "$now" -lt 290 ]; then once; exit 0; fi
+if [ "$now" -ge 1380 ] || [ "$now" -lt 60 ]; then once; exit 0; fi
+# GitHubの定時起動は1〜3時間遅れるので、01:00以降に起動した回は終了せず、売り始めまで待つ
+[ "$now" -lt 290 ] && once
 while [ "$(mins)" -lt 355 ]; do sleep 60; done
 while [ "$(mins)" -lt 1380 ]; do
   once
