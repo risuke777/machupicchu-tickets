@@ -122,6 +122,44 @@ def page(L, cfg, daily, samples, now, site):
             e = next(r["entry"] for r in reversed(v) if r.get("entry"))
             board[k] = {"l": day(D(k), L), "e": day(D(e), L), "p": pts}
 
+    # ルート別の入場時間（公式の別表）。入場日の年より前の表は出さない
+    slots = slot_qa = ""
+    sl = json.loads((ROOT / "data/slots.json").read_text("utf-8"))
+    ent = today + dt.timedelta(days=1)
+    keys = [k for k in sl["tables"] if int(k[:4]) >= ent.year]
+    cur = f'{ent.year}{"h" if in_high(ent, cfg) else "r"}'
+    if cur in keys:
+        nb = lambda q: q.replace("-", "\u2011")
+        name = lambda k: t["sl_x" if k[4] == "h" else "sl_r"].format(y=k[:4])
+        tabs = "".join(f'<button type="button" aria-pressed="{"true" if k == cur else "false"}" data-k="{k}">{name(k)}</button>' for k in keys)
+        body = ""
+        for k in keys:
+            s, rows = sl["tables"][k], ""
+            for i, h in enumerate(sl["hours"]):
+                rows += f'<tr><th scope="row">{h}:00</th>' + "".join(
+                    f'<td><b>{a[i]}</b><small>{t["sl_web"].format(n=b[i])}</small></td>' if a[i] + b[i] else f'<td class="x"><span>{t["sl_none"]}</span></td>'
+                    for a, b in zip(s["win"], s["web"])) + "</tr>"
+            head = "".join(f'<th scope="col"><b>{nb(q)}</b><small>{ROUTES[L][q]}</small></th>' for q in sl["routes"])
+            foot = "".join(f"<td><b>{sum(a)}</b></td>" for a in s["win"])
+            ex = ""
+            if s.get("extra"):
+                y0 = k[:4]
+                def rng(a, b):
+                    a, b = max(a, f"{y0}-01-01"), min(b, f"{y0}-12-31")
+                    f = (lambda d: f"{d.month}/{d.day}") if L == "ja" else (lambda d: f"{d.day} {MO[d.month-1]}")
+                    return f(D(a)) if a == b else f(D(a)) + ("〜" if L == "ja" else "–") + f(D(b))
+                hs = [rng(a, b) for a, b in cfg["high_season_entry"] if a[:4] <= y0 <= b[:4]]
+                sep0 = "、" if L == "ja" else ", "
+                ex = f'<h3>{t["sl_ex"]}</h3><ul class="ex">' + "".join(
+                    f'<li><b>{nb(q)} {t["sl_exn"][q]}</b>{sep0.join(f"{h}:00" for h in v)}</li>' for q, v in s["extra"].items()) + f'</ul><p class="note">{t["sl_hs"].format(y=y0, x=sep0.join(hs))}</p>'
+            body += (f'<div data-t="{k}"{"" if k == cur else " hidden"}><table class="slots"><caption>{name(k)}</caption><thead><tr><th scope="col">{t["sl_t"]}</th>{head}</tr></thead>'
+                     f'<tbody>{rows}</tbody><tfoot><tr><th scope="row">{t["sl_all"]}</th>{foot}</tr></tfoot></table>{ex}</div>')
+        slots = (f'<section id="slots"><div><h2>{t["sl_h"]}</h2><p class="slp">{t["sl_p"]}</p></div><fieldset class="want"><legend>{t["sl_tab"]}</legend>{tabs}</fieldset>'
+                 f'{body}<p class="note">{t["sl_note"]}</p></section>')
+        c0 = sl["tables"][cur]
+        tm = lambda q: ("と" if L == "ja" else " and ").join(f"{h}:00" for h, n in zip(sl["hours"], c0["win"][sl["routes"].index(q)]) if n)
+        slot_qa = t["a9"].format(y=ent.year, a=tm("1-A"), b=tm("3-A"))
+
     on = ""
     op = ROOT / "data/online.json"
     o = json.loads(op.read_text("utf-8")) if op.exists() else None
@@ -198,6 +236,8 @@ def page(L, cfg, daily, samples, now, site):
         if tot >= 50:
             q = max(sold_r, key=sold_r.get)
             qa.append((t["q5"], t["a5"].format(d=board[max(board)]["e"], n=f"{tot:,}", k=f"{sold_r[q]:,}", r=q, nm=ROUTES[L][q])))
+    if slot_qa:
+        qa.append((t["q9"], slot_qa))
     qa.append((t["q6"], t["a6"]))
     if errs:
         qa.append((t["q7"], t["a7"].format(n=len(errs), w=round(w))))
@@ -221,7 +261,7 @@ def page(L, cfg, daily, samples, now, site):
 
     v = {k: x for k, x in t.items() if isinstance(x, str)}
     v["left_note"] += " " + t["left_note2"] if tbl else ""
-    v |= {"summary": summary, "faq": faq, "jsonld": jsonld, "lang": L, "up": up, "canon": canon, "lead": lead, "h1html": "".join(f"<span>{x}</span>" for x in t["h1"]),
+    v |= {"slots": slots, "summary": summary, "faq": faq, "jsonld": jsonld, "lang": L, "up": up, "canon": canon, "lead": lead, "h1html": "".join(f"<span>{x}</span>" for x in t["h1"]),
           "other_href": "en/index.html" if L == "ja" else "../index.html", "pct": f"{shown/10:.1f}", "gauge_n": t["gauge"].format(n=f"{shown:,}"), "gauge_text": sub,
           "week": wk, "hours": hr, "forecast": fc, "online": on, "partners": plinks, "prline": pr,
           "cal_text": t["cal_p"].format(y=y, n=len(days), k=len(sold), m=busy or "-"), "keyhtml": "".join(f'<li><i class="c{i}"></i>{x}</li>' for i, x in enumerate(t["keys"])),

@@ -71,6 +71,11 @@ h1{position:relative;z-index:2;padding:clamp(6px,3vh,40px) clamp(20px,4vw,56px) 
 <ul class="rb" id="rb"></ul>
 <div class="scrub"><label for="lday">{{left_day}}<select id="lday"></select></label><label class="rg" for="ltime"><span>{{left_time}}<b id="lt"></b></span><input type="range" id="ltime" min="0" step="1"></label><button type="button" id="lnow">{{left_now}}</button></div>
 <p class="note">{{left_note}}</p></section>
+<style>#slots{display:grid;gap:26px}.slp{max-width:44em;margin-top:12px}.slots{width:100%;border-collapse:collapse;table-layout:fixed}.slots caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.slots thead th{text-align:center;vertical-align:bottom;padding:8px 4px;border-bottom:1px solid var(--ink)}.slots thead th:first-child{text-align:left;font-size:13px;color:var(--sub);font-weight:400}.slots thead b{display:block;font:600 22px/1.2 var(--head)}.slots thead small{display:block;font-size:12px;font-weight:400;color:var(--sub);line-height:1.35}
+.slots tbody th,.slots tfoot th{text-align:left;font-weight:700;padding:8px 0;white-space:nowrap;font-variant-numeric:tabular-nums}.slots td{text-align:center;padding:7px 2px;border:2px solid #fff;background:#eef1f3;font-variant-numeric:tabular-nums}.slots td b{display:block;font-size:19px;line-height:1.25}.slots td small{display:block;font-size:12px;line-height:1.3;color:var(--sub)}.slots .x{background:none}.slots .x span{font-size:12px;color:var(--sub);opacity:.75}.slots tfoot th{white-space:normal;font-size:13px}.slots tfoot td{background:none;border-top:1px solid var(--ink)}
+#slots h3{font-size:18px;margin-top:30px}.ex{margin-top:8px}.ex li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 18px}.ex b{min-width:15em}#slots div>.note{margin-top:12px}
+@media(max-width:600px){.slots thead b{font-size:17px}.slots thead small{display:none}.slots td b{font-size:17px}.slots td small{font-size:10.5px;letter-spacing:-.02em}.slots td{padding:6px 0;border-width:1px}.slots tbody th{font-size:14px}.slots tr>:first-child{width:3.4em}.slots tfoot th{font-size:11px}}</style>
+{{slots}}
 <style>.online thead th+th,.online td{text-align:center}.online thead th{font-size:14px;line-height:1.3;vertical-align:bottom}.online td{font-weight:700;white-space:nowrap;border:2px solid #fff;padding:12px 4px}.online .ok{background:#eef1f3}.online .few{background:var(--c1)}.online .none{background:var(--red);color:#fff}.online+.note{margin-top:12px}.rel{margin-top:22px;display:grid;gap:8px}.rel li{border-bottom:1px solid var(--line);padding:7px 0;font-size:15px}.rel b{display:inline-block;min-width:6.4em}
 @media(max-width:600px){.online{font-size:13px}.online th b{display:block}.online td{padding:10px 1px}.online thead th{font-size:13px}.online thead small{font-size:11px}}</style>
 {{online}}
@@ -132,6 +137,8 @@ const mkTip=b=>{const t=document.createElement('div');t.className='tip';b.append
  sel.onchange=()=>pick(sel.value);rg.oninput=draw;now.onclick=()=>pick(days.at(-1));
  for(const b of sec.querySelectorAll('.want button'))b.onclick=()=>{const a=b.dataset.a,on=!want.has(a);on?want.add(a):want.delete(a);b.setAttribute('aria-pressed',on);draw()};
  pick(days.at(-1))}}
+// 入場時間の表の切り替え
+for(const b of document.querySelectorAll('#slots .want button'))b.onclick=()=>{for(const x of document.querySelectorAll('#slots .want button'))x.setAttribute('aria-pressed',x===b);for(const x of document.querySelectorAll('#slots [data-t]'))x.hidden=x.dataset.t!==b.dataset.k};
 // カレンダー
 const cal=$('cal'),[fy,fm]=P(D.from),[ty,tm]=P(D.to),pad=n=>String(n).padStart(2,'0'),cells={};
 const row=h=>{const r=document.createElement('div');r.className='m'+(h?' h':'');r.append(document.createElement('span'));cal.append(r);return r};
